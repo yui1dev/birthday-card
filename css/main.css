@@ -1,0 +1,158 @@
+/* Umumiy bezak stili */
+.bg-decoration {
+    position: fixed;       /* Sahifa scroll bo'lsa ham joyida turadi */
+    bottom: 0;             /* Pastki qismdan boshlanadi */
+    z-index: 1;           /* Matn va tugmalarning ORQASIDA turishi uchun */
+    opacity: 0.8;          /* Biroz shaffoflik (xohlasangiz 1 qiling) */
+    pointer-events: none;  /* Rasmlar bosilmasligi uchun (tugmalar ishlayveradi) */
+
+}
+
+.bg-decoration img {
+    max-height: 50vh;      /* Rasm juda baland bo'lib ketmasligi uchun (ekran 80%) */
+    width: auto;
+    display: block;
+}
+
+/* Chap tomon (Angel) */
+.left-side {
+    left: 10px;           /* Chapdan ozgina chiqib turishi mumkin */
+   
+}
+
+/* O'ng tomon (Gramofon) */
+.right-side {
+    
+    position: fixed;
+    bottom: 0;             /* Eng pastga yopishtirish */
+    right: 0;              /* O'ng tomonga yopishtirish */
+    height: 60vh;          /* Gramofon balandroq bo'lsa, 50-60vh yetadi */
+    width: auto;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Kichik ekranlar uchun (Telefonlar) */
+@media (max-width: 768px) {
+    .bg-decoration {
+        display: none;     /* Telefonda rasmlarni yashirish (joy tor bo'ladi) */
+    }
+}
+
+
+/* --- GULLAR UCHUN UMUMIY --- */
+.flower-corner {
+    position: fixed;       /* Ekranga mahkamlash */
+    top: -30px;            /* Ozgina tepaga chiqib tursin (chiroyli ko'rinish) */
+    width: 250px;          /* O'lchamini sozlash (xohlagancha o'zgartiring) */
+    z-index: 0;            /* Matn orqasida yoki ustida bo'lishi mumkin */
+    pointer-events: none;  /* MUHIM: Bosilmasligi uchun */
+}
+
+/* Chap yuqori burchak */
+.top-left {
+    left: -30px;
+    /* 180deg ga aylantiramiz, shunda shoxlar pastga qaraydi */
+    transform: rotate(180deg); 
+}
+
+/* O'ng yuqori burchak */
+.top-right {
+    right: -30px;
+    /* Avval teskari qilamiz (scaleX), keyin 180 gradusga buramiz */
+    transform: scaleX(-1) rotate(180deg); 
+}
+
+
+
+
+/* --- TELEFONLAR UCHUN (Kichraytirish) --- */
+@media (max-width: 768px) {
+    .flower-corner {
+        width: 180px;      /* Telefonda gullar kichikroq */
+        top: -10px;
+    }
+    .side-decor {
+        height: 40vh;      /* Telefonda angel/gramofon kichikroq */
+    }
+}
+
+
+
+
+
+.birthday-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    background: #F2F4F3; /* White Smoke - Fon */
+    color: #0A0908;      /* Black - Asosiy matn */
+    font-family: Georgia, serif;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.welcome-section,
+.letter-section,
+.cake-section {
+    width: 100%;
+    max-width: 550px;
+    animation: fadeIn 1s ease;
+}
+
+.subtitle {
+    color: #A9927D;      /* Dusty Taupe - Subtitle */
+    letter-spacing: 3px;
+    font-style: italic;
+}
+
+.welcome-section h1 {
+    font-size: clamp(35px, 7vw, 55px);
+    color: #49111C;      /* Night Bordeaux - Sarlavha */
+    margin: 20px 0;
+}
+
+
+/* Asosiy konteyner */
+.envelope {
+    display: flex;
+    flex-direction: column;  /* <-- SHUNI QO'SHING! Elementlarni ustma-ust qiladi */
+    justify-content: center;
+    align-items: center;
+    margin-top: auto;
+    padding-bottom: 50px;
+    width: 100%;
+}
+
+/* Rasmning o'zi */
+.envelope .letterbox {
+    max-width: 400px;          /* Rasm o'lchamini cheklash (ixtiyoriy) */
+    width: 100%;
+    height: auto;
+    display: block;
+}
+/* Tugma stili */
+.tap-btn {
+    background-color: #741012;  /* To'q qizil fon */
+    color: #EFE9DF;             /* Och rangli yozuv */
+    border: none;               /* Chegara yo'q */
+    border-radius: 30px;        /* Yumaloq burchaklar (radius) */
+    
+    padding: 12px 40px;         /* Ichki bo'shliq (eni va bo'yi) */
+    font-size: 18px;            /* Yozuv kattaligi */
+    font-family: inherit;       /* Sayt shriftiga moslash */
+    cursor: pointer;            /* Sichqoncha borganda qo'l belgisi chiqishi */
+    
+    margin-top: 20px;           /* Rasm bilan orasidagi masofa */
+    transition: transform 0.2s; /* Bosganda ozgina harakatlanish effekti */
+}
+
+/* Bosgandagi effekt (ixtiyoriy) */
+.tap-btn:active {
+    transform: scale(0.95);     /* Bosganda ozgina kichrayadi */
+}
