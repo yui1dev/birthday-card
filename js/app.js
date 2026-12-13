@@ -4,11 +4,13 @@ const closeBtn = document.getElementById("close-btn");
 const letter = document.getElementById("letter");
 const canvas = document.getElementById("confetti");
 const music = document.getElementById("music");
+const musicBtn = document.getElementById("music-btn");
 
 const ENVELOPE_ANIMATION_MS = 1100;
 let isOpen = false;
 
 /* ---------- Music ---------- */
+// iOS ignores audio.volume, so there the song simply plays at device volume.
 const MUSIC_VOLUME = 0.35;
 const FADE_MS = 3000;
 let fadeId = null;
@@ -27,14 +29,34 @@ function fadeMusic(target, onDone) {
     fadeId = requestAnimationFrame(step);
 }
 
+function setMusicState(isPlaying) {
+    musicBtn.classList.toggle("is-playing", isPlaying);
+    musicBtn.setAttribute("aria-pressed", String(isPlaying));
+    musicBtn.setAttribute("aria-label", isPlaying ? "Pause music" : "Play music");
+}
+
+// Must be called directly inside a tap/click handler, or mobile browsers block it.
 function playMusic() {
+    cancelAnimationFrame(fadeId);
+    music.muted = false;
     music.volume = 0;
-    music.play().catch(() => {});
-    fadeMusic(MUSIC_VOLUME);
+
+    music.play()
+        .then(() => {
+            setMusicState(true);
+            fadeMusic(MUSIC_VOLUME);
+        })
+        .catch(() => setMusicState(false));
 }
 
 function stopMusic() {
+    setMusicState(false);
     fadeMusic(0, () => music.pause());
+}
+
+function toggleMusic() {
+    if (musicBtn.classList.contains("is-playing")) stopMusic();
+    else playMusic();
 }
 
 /* ---------- Letter ---------- */
@@ -68,6 +90,7 @@ function closeLetter() {
 envelope.addEventListener("click", openLetter);
 openBtn.addEventListener("click", openLetter);
 closeBtn.addEventListener("click", closeLetter);
+musicBtn.addEventListener("click", toggleMusic);
 
 envelope.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") {
