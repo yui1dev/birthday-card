@@ -355,6 +355,44 @@ body.is-open .btn {
 .letter-overlay.is-visible .letter__body p:nth-child(4) { animation-delay: 2s; }
 .letter-overlay.is-visible .letter__sign                { animation-delay: 2.3s; }
 
+/* ---------- Music button ---------- */
+.music-btn {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 6;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgb(184 149 90 / 0.6);
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--muted);
+    font-size: 1.3rem;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgb(43 29 26 / 0.18);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s, color 0.3s ease, background 0.3s ease;
+}
+
+body.is-open .music-btn {
+    opacity: 1;
+    visibility: visible;
+}
+
+.music-btn.is-playing {
+    background: var(--accent);
+    color: var(--light);
+    animation: spin 6s linear infinite;
+}
+
+/* Paused while the letter is open: nudge the user to tap it */
+body.is-open .music-btn:not(.is-playing) {
+    animation: pulse 2s ease-in-out infinite;
+}
+
 /* ---------- Confetti ---------- */
 .confetti {
     position: fixed;
@@ -407,6 +445,10 @@ body.is-open .btn {
     0%   { opacity: 0; transform: perspective(1200px) translateY(60vh) rotateX(70deg) scale(0.6); }
     40%  { opacity: 1; }
     100% { opacity: 1; transform: perspective(1200px) translateY(0) rotateX(0) scale(1); }
+}
+
+@keyframes spin {
+    to { rotate: 360deg; }
 }
 
 @keyframes rise {
